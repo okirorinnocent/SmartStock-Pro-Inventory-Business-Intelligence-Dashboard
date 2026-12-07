@@ -31,16 +31,16 @@ st.markdown("""
     </style>
     """, unsafe_allow_html=True)
 
-# --- 2. DATABASE CONNECTION (FIXED WITH YOUR KEYS) ---
+# --- 2. DATABASE CONNECTION ---
 try:
     client = Client()
-    client.set_endpoint("https://fra.cloud.appwrite.io/v1")
-    client.set_project("69caa235001a80451107")
-    client.set_key("standard_4be6add50fbb8e35010a8c86de7133f164e5839e2f55c172a5eaa642c4317c65d4bf4e4c998ab89cb7d5a5febe79775aa691a21791e6d082b1df53a8cdc7562745ab5c10701c7df7dc106e334c49e0ef4e557528350583fb2c9e680d4ced46b9c775386d8d1bbdaf0e5e180b712067158c09d89ac13866fa371ee6fe57741c8c")
+    client.set_endpoint(st.secrets["APPWRITE_ENDPOINT"])
+    client.set_project(st.secrets["APPWRITE_PROJECT_ID"])
+    client.set_key(st.secrets["APPWRITE_API_KEY"])
     db = Databases(client)
 
-    DB_ID = "69caa399001e100948dd"
-    COLL_ID = "69cace6f0013b2a6aace"
+    DB_ID = st.secrets["APPWRITE_DB_ID"]
+    COLL_ID = st.secrets["APPWRITE_COLL_ID"]
 except Exception as e:
     st.error(f"❌ Configuration Error: {e}")
     st.stop()
